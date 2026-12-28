@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: physicslab-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: physicslab
+      POSTGRES_USER: physicslab
+      POSTGRES_PASSWORD: physicslab
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - physicslab-postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U physicslab -d physicslab"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  physicslab-postgres-data:
